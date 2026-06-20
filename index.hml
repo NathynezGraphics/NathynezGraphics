@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NathynezGraphics | Professional Graphic Design Agency</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+:root{
+--blue:#0066ff;
+--black:#000;
+--white:#fff;
+--dark:#0a0a0a;
+--card:#111;
+}
+
+body{
+background:var(--black);
+color:var(--white);
+overflow-x:hidden;
+}
+
+header{
+position:fixed;
+top:0;
+width:100%;
+padding:18px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,.95);
+backdrop-filter:blur(10px);
+z-index:1000;
+}
+
+.logo{
+font-size:28px;
+font-weight:800;
+color:var(--blue);
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:25px;
+}
+
+nav ul li a{
+color:white;
+text-decoration:none;
+font-weight:500;
+transition:.3s;
+}
+
+nav ul li a:hover{
+color:var(--blue);
+}
+
+.menu{
+display:none;
+font-size:30px;
+cursor:pointer;
+}
+
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:0 20px;
+background:
+linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.8)),
+url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80');
+background-size:cover;
+background-position:center;
+}
+
+.hero h1{
+font-size:4rem;
+margin-bottom:15px;
+}
+
+.hero h1 span{
+color:var(--blue);
+}
+
+.hero p{
+max-width:700px;
+margin:auto;
+font-size:18px;
+line-height:1.8;
+}
+
+.btns{
+margin-top:30px;
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:14px 30px;
+border-radius:30px;
+text-decoration:none;
+font-weight:600;
+transition:.3s;
+}
+
+.primary{
+background:var(--blue);
+color:white;
+}
+
+.secondary{
+border:2px solid var(--blue);
+color:white;
+}
+
+.btn:hover{
+transform:translateY(-5px);
+}
+
+section{
+padding:100px 8%;
+}
+
+.section-title{
+text-align:center;
+font-size:40px;
+margin-bottom:50px;
+color:var(--blue);
+}
+
+.about{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:50px;
+align-items:center;
+}
+
+.about img{
+width:100%;
+border-radius:20px;
+}
+
+.about-text p{
+line-height:1.8;
+margin-bottom:15px;
+}
+
+.services{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:var(--card);
+padding:30px;
+border-radius:20px;
+transition:.4s;
+border:1px solid transparent;
+}
+
+.card:hover{
+transform:translateY(-10px);
+border-color:var(--blue);
+}
+
+.card h3{
+margin-bottom:10px;
+}
+
+.portfolio{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:20px;
+}
+
+.portfolio img{
+width:100%;
+height:250px;
+object-fit:cover;
+border-radius:15px;
+transition:.4s;
+cursor:pointer;
+}
+
+.portfolio img:hover{
+transform:scale(1.05);
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:25px;
+text-align:center;
+}
+
+.stat{
+background:var(--card);
+padding:30px;
+border-radius:20px;
+}
+
+.stat h2{
+font-size:45px;
+color:var(--blue);
+}
+
+.testimonials{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:20px;
+}
+
+.testimonial{
+background:var(--card);
+padding:25px;
+border-radius:20px;
+}
+
+.contact{
+max-width:800px;
+margin:auto;
+}
+
+.contact input,
+.contact textarea{
+width:100%;
+padding:15px;
+margin-bottom:15px;
+background:#111;
+border:none;
+color:white;
+border-radius:10px;
+}
+
+.contact button{
+width:100%;
+padding:15px;
+background:var(--blue);
+border:none;
+border-radius:10px;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+footer{
+background:#111;
+padding:30px;
+text-align:center;
+}
+
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+width:65px;
+height:65px;
+border-radius:50%;
+background:#25D366;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:30px;
+text-decoration:none;
+color:white;
+box-shadow:0 0 20px rgba(0,0,0,.4);
+}
+
+.reveal{
+opacity:0;
+transform:translateY(50px);
+transition:1s;
+}
+
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+
+@media(max-width:768px){
+
+.menu{
+display:block;
+}
+
+nav{
+position:absolute;
+top:75px;
+left:-100%;
+width:100%;
+background:#111;
+transition:.4s;
+}
+
+nav.active{
+left:0;
+}
+
+nav ul{
+flex-direction:column;
+padding:20px;
+}
+
+.hero h1{
+font-size:2.5rem;
+}
+
+.about{
+grid-template-columns:1fr;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">NathynezGraphics</div>
+
+<div class="menu" onclick="toggleMenu()">☰</div>
+
+<nav id="nav">
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#portfolio">Portfolio</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<div>
+<h1>Transforming Ideas Into <span>Stunning Visual Designs</span></h1>
+
+<p>
+Professional graphic design solutions for brands,
+businesses and content creators.
+</p>
+
+<div class="btns">
+<a href="#contact" class="btn primary">Hire Me</a>
+
+<a href="#portfolio" class="btn secondary">View Portfolio</a>
+</div>
+</div>
+</section>
+
+<section id="about" class="reveal">
+<h2 class="section-title">About Us</h2>
+
+<div class="about">
+
+<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80">
+
+<div class="about-text">
+<p>
+NathynezGraphics is a creative design brand dedicated to helping businesses, brands and creators stand out through powerful visual communication.
+</p>
+
+<p>
+We specialize in logos, flyers, social media graphics, branding and promotional materials that attract attention and drive engagement.
+</p>
+</div>
+
+</div>
+</section>
+
+<section id="services" class="reveal">
+<h2 class="section-title">Our Services</h2>
+
+<div class="services">
+
+<div class="card">
+<h3>Logo Design</h3>
+<p>Professional and memorable logos.</p>
+</div>
+
+<div class="card">
+<h3>Flyer Design</h3>
+<p>Business and event flyers.</p>
+</div>
+
+<div class="card">
+<h3>Social Media Design</h3>
+<p>High-converting social media posts.</p>
+</div>
+
+<div class="card">
+<h3>Brand Identity</h3>
+<p>Complete branding packages.</p>
+</div>
+
+<div class="card">
+<h3>Business Cards</h3>
+<p>Professional business card designs.</p>
+</div>
+
+<div class="card">
+<h3>YouTube Thumbnails</h3>
+<p>Attention-grabbing thumbnails.</p>
+</div>
+
+</div>
+</section>
+
+<section class="reveal">
+<h2 class="section-title">Our Impact</h2>
+
+<div class="stats">
+
+<div class="stat">
+<h2 id="projects">0</h2>
+<p>Projects Completed</p>
+</div>
+
+<div class="stat">
+<h2 id="clients">0</h2>
+<p>Happy Clients</p>
+</div>
+
+<div class="stat">
+<h2 id="experience">0</h2>
+<p>Years Experience</p>
+</div>
+
+</div>
+</section>
+
+<section id="portfolio" class="reveal">
+<h2 class="section-title">Portfolio</h2>
+
+<div class="portfolio">
+
+<img src="https://picsum.photos/500?1">
+<img src="https://picsum.photos/500?2">
+<img src="https://picsum.photos/500?3">
+<img src="https://picsum.photos/500?4">
+<img src="https://picsum.photos/500?5">
+<img src="https://picsum.photos/500?6">
+
+</div>
+</section>
+
+<section class="reveal">
+<h2 class="section-title">Testimonials</h2>
+
+<div class="testimonials">
+
+<div class="testimonial">
+★★★★★
+<p>Excellent work and fast delivery.</p>
+<strong>- Client A</strong>
+</div>
+
+<div class="testimonial">
+★★★★★
+<p>Highly recommended for branding projects.</p>
+<strong>- Client B</strong>
+</div>
+
+<div class="testimonial">
+★★★★★
+<p>Creative and professional designs.</p>
+<strong>- Client C</strong>
+</div>
+
+</div>
+</section>
+
+<section id="contact" class="reveal">
+<h2 class="section-title">Contact Us</h2>
+
+<form class="contact" id="contactForm">
+
+<input type="text" placeholder="Your Name" required>
+
+<input type="email" placeholder="Your Email" required>
+
+<textarea rows="6" placeholder="Your Message" required></textarea>
+
+<button type="submit">Send Message</button>
+
+</form>
+</section>
+
+<footer>
+<p>© 2026 NathynezGraphics. All Rights Reserved.</p>
+<p>Email: nathanieladeribigbe2008@gmail.com</p>
+</footer>
+
+<a class="whatsapp"
+href="https://wa.me/2348140121716"
+target="_blank">
+💬
+</a>
+
+<script>
+
+function toggleMenu(){
+document.getElementById("nav").classList.toggle("active");
+}
+
+document.getElementById("contactForm")
+.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+alert("Thank you for contacting NathynezGraphics. We will get back to you shortly.");
+
+this.reset();
+
+});
+
+const reveals=document.querySelectorAll(".reveal");
+
+window.addEventListener("scroll",()=>{
+
+reveals.forEach(reveal=>{
+
+const top=reveal.getBoundingClientRect().top;
+
+if(top<window.innerHeight-100){
+reveal.classList.add("active");
+}
+
+});
+
+});
+
+function counter(id,target){
+
+let count=0;
+
+const speed=target/100;
+
+const update=()=>{
+
+count+=speed;
+
+if(count<target){
+
+document.getElementById(id).innerText=Math.floor(count);
+
+requestAnimationFrame(update);
+
+}else{
+
+document.getElementById(id).innerText=target;
+
+}
+
+};
+
+update();
+}
+
+counter("projects",150);
+counter("clients",120);
+counter("experience",5);
+
+</script>
+
+</body>
+</html>
